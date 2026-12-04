@@ -1,0 +1,14 @@
+@if (edad<18) {
+  <p> Es menor de edad</p>
+}@else if (edad >=18 && edad<100){
+  <p> Es mayor de edad</p>
+}@else{
+  <p>ERROR</p>
+}
+
+<h3>Mostrar sueldos:</h3>
+<ul>
+  @for (s of sueldos; track $index) {
+    <li>{{ s }}</li>
+  }
+</ul>

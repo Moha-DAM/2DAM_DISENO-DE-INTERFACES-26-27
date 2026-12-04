@@ -1,0 +1,24 @@
+
+
+<h2 [ngClass]="{exito: esExito , error: !esExito }" >
+    @if(esExito){
+      {{msgExito}}
+    }@else{
+      {{msgError}}
+    }
+</h2>
+
+<button (click) = "cambiarMsg()">Cambiar mensage</button>
+
+
+<hr><hr>
+
+
+<button [ngClass]="{activo: esActivo , inactivo : !esActivo}"
+        (click)= "cambiarEstadoBtn()">
+    @if(esActivo){
+      Activo
+    }@else{
+      Inactivo
+    }
+</button>

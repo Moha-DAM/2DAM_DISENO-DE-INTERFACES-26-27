@@ -1,0 +1,21 @@
+.exito{
+    color:  green;
+    font-size: 20px;
+    font-weight: bold ;
+}
+
+.error{
+  color: red ;
+  font-size: 20px;
+    font-weight: bold ;
+}
+
+.activo{
+    background-color: green;
+    color:  white;
+}
+
+.inactivo{
+    background-color: gray;
+    color: black;
+}

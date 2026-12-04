@@ -1,0 +1,23 @@
+<div class="centro">
+
+  @for (dado of dadosPadre; track $index) {
+    <app-dado [dadoHijo]="dado" />
+  }
+
+  <hr>
+  @for (num of numeros; track $index) {
+    <p>El número {{ num }} ha salido {{ veces[$index] }} veces -> {{ porcentajes[$index] | number: '2.2-2' }}%</p>
+  }
+
+  <button class="tirar" (click)="tirar()">Tirar</button>
+  <hr>
+
+  <h4>Resultado:
+    @if (esIgual) {
+      Has ganado
+    } @else {
+      Has perdido
+    }
+  </h4>
+
+</div>

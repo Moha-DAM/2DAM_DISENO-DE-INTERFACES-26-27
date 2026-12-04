@@ -1,0 +1,16 @@
+<p>listado works!</p>
+
+<h2>{{ msgHeroe }}</h2>
+<h4>{{ heroeBorrado }}</h4>
+
+<ol>
+  @for (heroe of heroes; track $index) {
+    <li>{{ heroe }}</li>
+  }
+</ol>
+
+<button (click)="BorrarTodos()">Borrar Todos</button>
+<button (click)="AnadirTodos()">Anadir Todos</button>
+<button (click)="BorrarPrimero()">Borrar Primero</button>
+<button (click)="BorrarUltimo()">Borrar Ultimo</button>
+
