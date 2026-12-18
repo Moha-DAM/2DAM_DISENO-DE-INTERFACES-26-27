@@ -1,4 +1,4 @@
-# restaurantes01 · txotx
+# restaurantes01 · Txotx
 
 Reto de los restaurantes de Euskadi (Desarrollo de interfaces, 2.º DAM).
 Angular 22, Bootstrap 5.3 (npm), ngx-pagination y json-server.
@@ -46,7 +46,7 @@ Los pasos, las respuestas a las preguntas y el resumen para el examen están en 
 | `src/app/restaurante-detalle/` | Página de un restaurante (`detalle/:id`) |
 | `src/app/no-encontrada/` | Página 404 (ruta `**`) |
 | `src/app/app.html` | Cabecera con el logo (vuelve al inicio) y `<router-outlet />` |
-| `src/styles.css` | Bootstrap y colores del diseño txotx (estilos de toda la aplicación) |
+| `src/styles.css` | Bootstrap y colores del diseño Txotx (estilos de toda la aplicación) |
 | `*.css` de cada componente | Estilos solo de esa página |
 
 ## Aportaciones personales
@@ -54,5 +54,5 @@ Los pasos, las respuestas a las preguntas y el resumen para el examen están en 
 - Restaurante al azar (paso 12): del territorio elegido o de toda Euskadi.
 - Orden por nombre o por municipio.
 - Los filtros se conservan al volver del detalle (localStorage, Tema 04). «Limpiar filtros» los vacía.
-- Diseño propio txotx y adaptable al móvil (columnas de Bootstrap).
+- Diseño propio Txotx y adaptable al móvil (columnas de Bootstrap).
 - Página 404 (ruta `**`) y un título en cada ruta (Tema 02).
