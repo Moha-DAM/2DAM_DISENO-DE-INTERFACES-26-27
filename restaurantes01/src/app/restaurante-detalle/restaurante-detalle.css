@@ -1,0 +1,32 @@
+/* Estilos solo de la página de detalle */
+
+/* Ficha: cada dato en una fila, nombre a la izquierda y valor a la derecha */
+.ficha > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed #e0d3b8;
+}
+
+.ficha > div:last-child {
+  border-bottom: 0;
+}
+
+.ficha dt {
+  font-weight: 400;
+  color: #6b5a44;
+}
+
+.ficha dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Aviso cuando no hay web ni ubicación */
+.aviso {
+  padding: 0.75rem 1rem;
+  background: #f1e7d3;
+  border-radius: 12px;
+}

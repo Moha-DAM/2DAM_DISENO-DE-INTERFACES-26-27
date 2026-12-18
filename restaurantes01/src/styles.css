@@ -1,0 +1,73 @@
+/* Estilos de toda la aplicación: Bootstrap (con npm) y los colores del diseño txotx */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Bootstrap 5.3 usa variables CSS: cambiándolas, sus clases salen con nuestros colores */
+:root {
+  --bs-body-bg: #fbf6ea;           /* crema */
+  --bs-body-color: #2b2118;        /* texto */
+  --bs-border-color: #e6dcc6;
+  --bs-link-color: #2f6b1c;        /* verde */
+  --bs-link-color-rgb: 47, 107, 28;
+  --bs-link-hover-color: #1f4a12;
+  --bs-link-hover-color-rgb: 31, 74, 18;
+}
+
+/* Títulos con letra serif */
+h1, h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* Botones verdes */
+.btn-primary {
+  --bs-btn-bg: #2f6b1c;
+  --bs-btn-border-color: #2f6b1c;
+  --bs-btn-hover-bg: #1f4a12;
+  --bs-btn-hover-border-color: #1f4a12;
+  --bs-btn-active-bg: #1f4a12;
+  --bs-btn-active-border-color: #1f4a12;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #2f6b1c;
+  --bs-btn-border-color: #2f6b1c;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #2f6b1c;
+  --bs-btn-hover-border-color: #2f6b1c;
+  --bs-btn-active-bg: #1f4a12;
+  --bs-btn-active-border-color: #1f4a12;
+}
+
+/* Borde verde al escribir en un campo */
+.form-control:focus,
+.form-select:focus {
+  border-color: #2f6b1c;
+  box-shadow: 0 0 0 0.25rem rgba(47, 107, 28, 0.2);
+}
+
+/* Clases usadas en varias páginas */
+.texto-suave {
+  color: #6b5a44;
+}
+
+.tarjeta {
+  --bs-card-bg: #fffdf7;
+  --bs-card-border-color: #e6dcc6;
+  border-radius: 18px;
+}
+
+/* Paginación (ngx-pagination) en verde.
+   Va aquí porque el CSS de un componente no llega dentro de <pagination-controls> */
+pagination-controls .ngx-pagination {
+  margin: 0;
+}
+
+pagination-controls .ngx-pagination a,
+pagination-controls .ngx-pagination button {
+  border-radius: 999px;
+  color: #2b2118;
+}
+
+pagination-controls .ngx-pagination .current {
+  background: #2f6b1c;
+  border-radius: 999px;
+}

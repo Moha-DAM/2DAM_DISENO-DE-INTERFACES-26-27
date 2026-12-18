@@ -1,0 +1,38 @@
+/* Estilos solo de la página de inicio */
+
+/* Tabla con fondo claro y bordes redondeados */
+.tabla {
+  background: #fffdf7;
+  border: 1px solid #e6dcc6;
+  border-radius: 18px;
+}
+
+.tabla .table {
+  --bs-table-bg: transparent;
+}
+
+.tabla thead th {
+  background: #f1e7d3;
+  color: #4a3a28;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* Tarjeta verde del restaurante al azar */
+.tarjeta-azar {
+  --bs-card-bg: #2f6b1c;
+  color: #fff;
+  border: 0;
+  border-radius: 18px;
+}
+
+.tarjeta-azar p {
+  color: #e3efd6;
+}
+
+/* Botón crema sobre la tarjeta verde */
+.btn-crema {
+  background: #fbf6ea;
+  color: #2f6b1c;
+  font-weight: 700;
+}

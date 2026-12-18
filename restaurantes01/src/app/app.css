@@ -1,0 +1,35 @@
+/* Estilos de la cabecera y el pie (componente App) */
+.cabecera {
+  border-bottom: 1px solid #e6dcc6;
+}
+
+.pie {
+  border-top: 1px solid #e6dcc6;
+  margin-top: 2rem;
+}
+
+/* Logo: dibujo + nombre + lema */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #2b2118;
+  text-decoration: none;
+}
+
+.logo > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-nombre {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.logo-lema {
+  font-size: 13px;
+  color: #6b5a44;
+}

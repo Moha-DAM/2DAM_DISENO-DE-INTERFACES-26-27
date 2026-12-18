@@ -1,0 +1,114 @@
+<div class="container-xxl py-4">
+  <div class="row g-4">
+
+    <!-- Izquierda: filtros y restaurante al azar (en el móvil, arriba) -->
+    <aside class="col-12 col-lg-3">
+      <section class="card tarjeta p-4 mb-4">
+        <h2 class="h4 mb-3">Encuentra tu sitio</h2>
+
+        <!-- Paso 5: búsqueda por municipio -->
+        <label class="form-label" for="busqueda">Buscar municipio</label>
+        <input id="busqueda" class="form-control mb-3" type="text" placeholder="Ej.: Astigarraga"
+               [ngModel]="busqueda()" (ngModelChange)="cambiarBusqueda($event)" />
+
+        <!-- Paso 9: select de territorios -->
+        <label class="form-label" for="territorio">Territorio</label>
+        <select id="territorio" class="form-select mb-3"
+                [ngModel]="territorio()" (ngModelChange)="cambiarTerritorio($event)">
+          <option value="">Toda Euskadi</option>
+          @for (t of territorios(); track t) {
+            <option [value]="t">{{ t }}</option>
+          }
+        </select>
+
+        <!-- Pasos 8 y 9: select de municipios del territorio -->
+        <label class="form-label" for="municipio">Municipio</label>
+        <select id="municipio" class="form-select mb-3"
+                [ngModel]="municipio()" (ngModelChange)="cambiarMunicipio($event)">
+          <option value="">Todos los municipios</option>
+          @for (m of municipios(); track m) {
+            <option [value]="m">{{ m }}</option>
+          }
+        </select>
+
+        <button type="button" class="btn btn-link p-0 align-self-start" (click)="limpiar()">
+          Limpiar filtros
+        </button>
+      </section>
+
+      <!-- Paso 12: restaurante al azar -->
+      <section class="card tarjeta-azar p-4">
+        <h2 class="h5">¿No sabes dónde ir?</h2>
+        <p class="small mb-3">Te proponemos un sitio de toda Euskadi o del territorio que elijas.</p>
+        <button type="button" class="btn btn-crema rounded-pill align-self-start" (click)="alAzar()">
+          Elegir uno al azar
+        </button>
+      </section>
+    </aside>
+
+    <!-- Derecha: número, tabla y paginación -->
+    <main class="col-12 col-lg-9">
+      <!-- Tres estados: cargando, error o datos (Tema 01) -->
+      @if (cargando()) {
+        <p class="fs-5">Cargando restaurantes…</p>
+      } @else if (error()) {
+        <div class="alert alert-danger">
+          <p class="fw-bold mb-1">{{ error() }}</p>
+          <p class="mb-0">Comprueba que json-server está arrancado en el puerto 3000.</p>
+        </div>
+      } @else {
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+          <!-- Paso 5: número de restaurantes que se ven (después de los filtros) -->
+          <h1 class="display-6 mb-0">{{ filtrados().length }} restaurantes</h1>
+
+          <!-- Aportación: orden -->
+          <div class="d-flex align-items-center gap-2">
+            <label class="form-label mb-0" for="orden">Ordenar</label>
+            <select id="orden" class="form-select" [ngModel]="orden()" (ngModelChange)="cambiarOrden($event)">
+              <option value="nombre">Nombre A–Z</option>
+              <option value="municipio">Municipio</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Paso 5: tabla de Bootstrap (en el móvil se oculta la columna Territorio) -->
+        <div class="table-responsive tabla">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Municipio</th>
+                <th class="d-none d-md-table-cell">Territorio</th>
+                <th><span class="visually-hidden">Detalles</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Paso 7: el pipe paginate deja pasar solo los de la página actual -->
+              @for (r of filtrados() | paginate: { itemsPerPage: porPagina, currentPage: pagina() }; track r.id) {
+                <tr>
+                  <td class="fw-semibold">{{ r.documentName }}</td>
+                  <td>{{ r.municipality || '—' }}</td>
+                  <td class="d-none d-md-table-cell">{{ r.territory || '—' }}</td>
+                  <td class="text-end">
+                    <a class="btn btn-outline-primary btn-sm rounded-pill px-3" [routerLink]="['/detalle', r.id]">Detalles</a>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="text-center py-4">No hay restaurantes con estos filtros.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Paso 7: botones de las páginas -->
+        <div class="d-flex justify-content-end mt-3">
+          <pagination-controls (pageChange)="cambiarPagina($event)"
+                               previousLabel="Anterior" nextLabel="Siguiente"
+                               [autoHide]="true" [responsive]="true" />
+        </div>
+      }
+    </main>
+  </div>
+</div>
