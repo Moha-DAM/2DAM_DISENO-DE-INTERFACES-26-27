@@ -1,11 +1,6 @@
 // Interfaz Restaurante: generada con quicktype a partir de
-// http://localhost:3000/locations (la respuesta con id) y corregida a mano:
-// - phone y address son opcionales (?): 13 restaurantes no tienen phone
-//   y 7 no tienen address.
-// - quicktype creó tipos cerrados para algunos campos, por ejemplo
-//   Territory = "Gipuzkoa" | "Bizkaia" | ... | "BIZKAIA" | "".
-//   Los cambiamos todos por string: los datos pueden cambiar y
-//   no queremos depender de cómo está escrito cada valor.
+// http://localhost:3000/locations 
+
 export interface Restaurante {
   id: string; // lo genera json-server: cambia cada vez que se reinicia
   documentName: string;
