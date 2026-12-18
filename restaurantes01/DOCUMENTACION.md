@@ -1,5 +1,7 @@
 # Documentación · restaurantes01
 
+**Autores:** Mohammed Aouragh y Rodny Bryan Guerrero
+
 Cómo arrancar el proyecto: está en [README.md](README.md) (json-server en el puerto 3000 y `ng serve` en el 4200).
 
 ## Preguntas del enunciado

@@ -1,5 +1,7 @@
 # restaurantes01 · Txotx
 
+**Autores:** Mohammed Aouragh y Rodny Bryan Guerrero
+
 Reto de los restaurantes de Euskadi (Desarrollo de interfaces, 2.º DAM).
 Angular 22, Bootstrap 5.3 (npm), ngx-pagination y json-server.
 
