@@ -55,6 +55,6 @@ Los pasos, las respuestas a las preguntas y el resumen para el examen están en 
 
 - Restaurante al azar (paso 12): del territorio elegido o de toda Euskadi.
 - Orden por nombre o por municipio.
-- Los filtros se conservan al volver del detalle (localStorage, Tema 04). «Limpiar filtros» los vacía.
+- Los filtros se conservan al volver del detalle (localStorage). «Limpiar filtros» los vacía.
 - Diseño propio Txotx y adaptable al móvil (columnas de Bootstrap).
-- Página 404 (ruta `**`) y un título en cada ruta (Tema 02).
+- Página 404 (ruta `**`) y un título en cada ruta .
