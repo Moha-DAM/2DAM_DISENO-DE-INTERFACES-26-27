@@ -1,59 +1,47 @@
-# Restaurantes01
+# restaurantes01 · txotx
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.0.
+Reto de los restaurantes de Euskadi (Desarrollo de interfaces, 2.º DAM).
+Angular 22, Bootstrap 5.3, ngx-pagination y json-server.
 
-## Development server
+## Cómo arrancar el proyecto
 
-To start a local development server, run:
+Hacen falta dos terminales: una para json-server (los datos) y otra para Angular.
 
-```bash
-ng serve
-```
+1. Instalar las dependencias (solo la primera vez, porque el zip no lleva `node_modules`):
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+   ```bash
+   npm install
+   ```
 
-## Code scaffolding
+2. Terminal 1, los datos con json-server (puerto 3000):
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+   ```bash
+   cd public
+   npx json-server restaurantes.json
+   ```
 
-```bash
-ng generate component component-name
-```
+   Comprobar: http://localhost:3000/locations devuelve 712 restaurantes.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+3. Terminal 2, la aplicación (puerto 4200):
 
-```bash
-ng generate --help
-```
+   ```bash
+   ng serve
+   ```
 
-## Building
+   Abrir http://localhost:4200/
 
-To build the project run:
+Si json-server no está arrancado, la página de inicio muestra el mensaje
+«No hemos podido cargar los restaurantes».
 
-```bash
-ng build
-```
+## Estructura
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Archivo | Qué hace |
+| --- | --- |
+| `src/app/interfaces/restaurante.ts` | Interfaz `Restaurante` (quicktype, corregida a mano) |
+| `src/app/services/restaurantes.ts` | Servicio `Restaurantes`: `todos()` y `uno(id)` |
+| `src/app/textos.ts` | Funciones para comparar textos (`clave`, `mismoTexto`, `distintos`) |
+| `src/app/restaurante-lista/` | Página de inicio: filtros, número, tabla, paginación y al azar |
+| `src/app/restaurante-detalle/` | Página de un restaurante (`detalle/:id`) |
+| `src/app/no-encontrada/` | Página 404 (ruta `**`) |
+| `src/app/app.html` | Cabecera con el logo (vuelve al inicio) y `<router-outlet />` |
+| `src/styles.css` | Bootstrap, letras y colores del diseño txotx |

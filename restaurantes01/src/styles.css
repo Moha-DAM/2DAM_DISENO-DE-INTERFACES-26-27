@@ -1,1 +1,106 @@
+/* Bootstrap y las letras del diseño txotx (Fraunces para títulos, Inter para el texto).
+   Las letras están instaladas con npm (@fontsource), igual que Bootstrap:
+   funcionan también sin Internet. */
 @import 'bootstrap/dist/css/bootstrap.min.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/fraunces/600.css';
+@import '@fontsource/fraunces/800.css';
+
+/* Colores txotx: Bootstrap 5.3 usa variables CSS, así que basta con cambiarlas */
+:root {
+  --bs-body-bg: #fbf6ea;           /* crema */
+  --bs-body-color: #2b2118;        /* tinta */
+  --bs-body-font-family: 'Inter', sans-serif;
+  --bs-border-color: #e6dcc6;
+  --bs-link-color: #2f6b1c;        /* verde sidra */
+  --bs-link-color-rgb: 47, 107, 28;
+  --bs-link-hover-color: #1f4a12;
+  --bs-link-hover-color-rgb: 31, 74, 18;
+}
+
+h1, h2, .logo-nombre {
+  font-family: 'Fraunces', serif;
+}
+
+/* Botones verdes */
+.btn-primary {
+  --bs-btn-bg: #2f6b1c;
+  --bs-btn-border-color: #2f6b1c;
+  --bs-btn-hover-bg: #1f4a12;
+  --bs-btn-hover-border-color: #1f4a12;
+  --bs-btn-active-bg: #1f4a12;
+  --bs-btn-active-border-color: #1f4a12;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #2f6b1c;
+  --bs-btn-border-color: #2f6b1c;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #2f6b1c;
+  --bs-btn-hover-border-color: #2f6b1c;
+  --bs-btn-active-bg: #1f4a12;
+  --bs-btn-active-border-color: #1f4a12;
+}
+
+.btn-crema {
+  background: #fbf6ea;
+  color: #2f6b1c;
+  font-weight: 700;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #2f6b1c;
+  box-shadow: 0 0 0 0.25rem rgba(47, 107, 28, 0.2);
+}
+
+/* Cabecera y pie */
+.cabecera { border-bottom: 1px solid #e6dcc6; }
+.pie { border-top: 1px solid #e6dcc6; margin-top: 2rem; }
+.logo { display: flex; align-items: center; gap: 12px; color: #2b2118; text-decoration: none; }
+.logo > span { display: flex; flex-direction: column; }
+.logo-nombre { font-size: 32px; font-weight: 800; line-height: 1; }
+.logo-lema { font-size: 13px; color: #6b5a44; }
+.texto-suave { color: #6b5a44; }
+
+/* Tarjetas */
+.tarjeta {
+  --bs-card-bg: #fffdf7;
+  --bs-card-border-color: #e6dcc6;
+  border-radius: 18px;
+}
+.tarjeta-azar {
+  --bs-card-bg: #2f6b1c;
+  color: #fff;
+  border: 0;
+  border-radius: 18px;
+}
+.tarjeta-azar p { color: #e3efd6; }
+
+/* Tabla */
+.tabla { background: #fffdf7; border: 1px solid #e6dcc6; border-radius: 18px; }
+.tabla .table { --bs-table-bg: transparent; }
+.tabla thead th {
+  background: #f1e7d3;
+  color: #4a3a28;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.chip { background: #efe6d4; color: #4a3a28; font-weight: 600; border-radius: 999px; }
+
+/* Ficha del detalle y avisos */
+.ficha > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px dashed #e0d3b8; }
+.ficha > div:last-child { border-bottom: 0; }
+.ficha dt { font-weight: 400; color: #6b5a44; }
+.ficha dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.aviso { padding: 0.75rem 1rem; background: #f1e7d3; border-radius: 12px; }
+.numero-404 { font-family: 'Fraunces', serif; font-size: 96px; font-weight: 800; color: #6b4226; }
+
+/* Paginación (ngx-pagination) en verde */
+pagination-controls .ngx-pagination { margin: 0; }
+pagination-controls .ngx-pagination a,
+pagination-controls .ngx-pagination button { border-radius: 999px; color: #2b2118; }
+pagination-controls .ngx-pagination .current { background: #2f6b1c; border-radius: 999px; }
